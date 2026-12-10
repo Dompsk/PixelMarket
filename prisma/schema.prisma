@@ -1,0 +1,251 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ListingType { FIXED AUCTION }
+enum ListingStatus { ACTIVE SOLD_PENDING EXPIRED CANCELLED }
+enum DealStatus { AWAITING_BUYER_CONFIRMATION CONTACTING IN_PROGRESS SELLER_MARKED_COMPLETE COMPLETED CANCELLED BUYER_FORFEITED DISPUTED EXPIRED }
+enum UserRole { MEMBER SELLER BUYER MODERATOR ADMIN }
+enum UserStatus { ACTIVE LIMITED SUSPENDED }
+
+model Profile {
+  id            String   @id @default(uuid())
+  authSubject   String   @unique
+  displayName   String
+  robloxName    String?
+  avatarUrl     String?
+  bio           String?
+  contactPrefs  Json?
+  status        UserStatus @default(ACTIVE)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  listings      Listing[]
+  bids          Bid[]
+  dealsAsBuyer  Deal[]   @relation("BuyerDeals")
+  dealsAsSeller Deal[]   @relation("SellerDeals")
+  scoreEvents   ScoreEvent[]
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  slug      String    @unique
+  createdAt DateTime  @default(now())
+  listings  Listing[]
+}
+
+model Listing {
+  id            String        @id @default(uuid())
+  sellerId      String
+  seller        Profile       @relation(fields: [sellerId], references: [id])
+  type          ListingType
+  title         String
+  description   String
+  categoryId    String
+  category      Category      @relation(fields: [categoryId], references: [id])
+  quantity      Int
+  itemAttributes Json?
+  currencyLabel String
+  price         Int           @default(0)
+  startingPrice Int?
+  buyNowPrice   Int?
+  minIncrement  Int?
+  currentPrice  Int?
+  endsAt        DateTime?
+  status        ListingStatus @default(ACTIVE)
+  version       Int           @default(1)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  images        ListingImage[]
+  bids          Bid[]
+  deals         Deal[]
+}
+
+model ListingImage {
+  id               String   @id @default(uuid())
+  listingId        String
+  listing          Listing  @relation(fields: [listingId], references: [id])
+  storageKey       String
+  position         Int      @default(0)
+  moderationStatus String   @default("PENDING")
+}
+
+model Bid {
+  id         String   @id @default(uuid())
+  listingId  String
+  listing    Listing  @relation(fields: [listingId], references: [id])
+  bidderId   String
+  bidder     Profile  @relation(fields: [bidderId], references: [id])
+  amount     Int
+  requestId  String   @unique
+  createdAt  DateTime @default(now())
+}
+
+model Deal {
+  id                    String     @id @default(uuid())
+  listingId             String
+  listing               Listing    @relation(fields: [listingId], references: [id])
+  buyerId               String
+  buyer                 Profile    @relation("BuyerDeals", fields: [buyerId], references: [id])
+  sellerId              String
+  seller                Profile    @relation("SellerDeals", fields: [sellerId], references: [id])
+  source                String
+  agreedPrice           Int
+  status                DealStatus @default(AWAITING_BUYER_CONFIRMATION)
+  confirmationDeadline  DateTime?
+  buyerConfirmedAt      DateTime?
+  inProgressAt          DateTime?
+  sellerCompletedAt     DateTime?
+  buyerCompletedAt      DateTime?
+  closedAt              DateTime?
+  createdAt             DateTime   @default(now())
+  updatedAt             DateTime   @updatedAt
+  events                DealEvent[]
+  messages              Message[]
+  reviews               Review[]
+}
+
+model DealEvent {
+  id        String   @id @default(uuid())
+  dealId    String
+  deal      Deal     @relation(fields: [dealId], references: [id])
+  actorId   String?
+  fromStatus String?
+  toStatus   String
+  reason     String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+}
+
+model Conversation {
+  id        String   @id @default(uuid())
+  dealId    String   @unique
+  createdAt DateTime @default(now())
+  messages  Message[]
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  dealId    String
+  deal      Deal     @relation(fields: [dealId], references: [id])
+  senderId  String
+  body      String
+  createdAt DateTime @default(now())
+  readAt    DateTime?
+}
+
+model ScoreEvent {
+  id            String   @id @default(uuid())
+  userId        String
+  user          Profile  @relation(fields: [userId], references: [id])
+  delta         Int
+  reasonCode    String
+  relatedDealId String?
+  actor         String?
+  appealStatus  String   @default("NONE")
+  metadata      Json?
+  dedupeKey     String   @unique
+  createdAt     DateTime @default(now())
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  dealId    String
+  deal      Deal     @relation(fields: [dealId], references: [id])
+  authorId  String
+  targetId  String
+  rating    Int
+  text      String?
+  moderationStatus String @default("PENDING")
+  createdAt DateTime @default(now())
+
+  @@unique([dealId, authorId])
+}
+
+model Report {
+  id          String   @id @default(uuid())
+  reporterId  String
+  targetType  String
+  targetId    String
+  reason      String
+  evidence    Json?
+  status      String   @default("OPEN")
+  assigneeId  String?
+  resolution  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Appeal {
+  id          String   @id @default(uuid())
+  scoreEventId String
+  userId      String
+  reason      String
+  status      String   @default("OPEN")
+  resolution  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ModerationAction {
+  id          String   @id @default(uuid())
+  moderatorId String
+  targetType  String
+  targetId    String
+  action      String
+  reason      String
+  createdAt   DateTime @default(now())
+}
+
+model Favorite {
+  id        String   @id @default(uuid())
+  userId    String
+  listingId String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, listingId])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String
+  payload   Json?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+}
+
+model UserBlock {
+  id        String   @id @default(uuid())
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+
+  @@unique([blockerId, blockedId])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?
+  action     String
+  entity     String
+  entityId   String
+  before     Json?
+  after      Json?
+  requestId  String?
+  createdAt  DateTime @default(now())
+}
+
+model SystemSetting {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     Json
+  version   Int      @default(1)
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+}
