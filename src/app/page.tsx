@@ -1,36 +1,8 @@
 import Link from "next/link";
 import ListingCard from "@/components/ListingCard";
+import RulesPanel from "@/components/RulesPanel";
 import { CATEGORIES } from "@/lib/mock";
 import type { Listing } from "@/lib/mock";
-
-function RulesPanel() {
-  const flags = [
-    { label: "ไม่ถือเงินแทน", src: "/flag-shield.svg", alt: "ธงโล่: เว็บไม่ถือเงินแทน" },
-    { label: "ยืนยันใน 30 นาที", src: "/flag-clock.svg", alt: "ธงนาฬิกา: ยืนยันภายใน 30 นาที" },
-    { label: "เจอโกงกดรายงาน", src: "/flag-report.svg", alt: "ธงรายงาน: เจอโกงกดรายงาน" },
-  ];
-  return (
-    <div className="gem-pedestal p-3">
-      <div className="flex items-baseline justify-between px-1">
-        <p className="text-xs font-bold text-[#FFD98A]">กฎตลาด</p>
-        <span className="font-pixel text-[8px] text-muted">RULES</span>
-      </div>
-      <div className="mt-2 flex justify-between px-1">
-        {flags.map((f) => (
-          <div key={f.label} className="flex w-[4.5rem] flex-col items-center">
-            <img src={f.src} alt={f.alt} className="h-24 w-[4.5rem] [image-rendering:pixelated]" />
-            <p className="mt-1 w-[4.5rem] text-center text-[10px] leading-tight text-muted">{f.label}</p>
-          </div>
-        ))}
-      </div>
-      <ul className="mt-2 space-y-1 border-t border-white/10 px-1 pt-2 text-[11px] leading-snug text-muted">
-        <li>• เว็บไม่รับเงิน ไม่ประกันส่งมอบ</li>
-        <li>• ยืนยันใน 30 นาที · ช้า −1 / เกิน 35 นาที −10</li>
-        <li>• ห้ามเสนอราคาของตัวเอง</li>
-      </ul>
-    </div>
-  );
-}
 
 async function getListings(): Promise<Listing[]> {
   try {
@@ -70,11 +42,10 @@ export default async function Home({ searchParams }: { searchParams?: Promise<{ 
               <span className="block whitespace-nowrap text-brand">ไอเทมพิกเซล</span>
               <span className="block whitespace-nowrap">แห่งแสงดาว</span>
             </h1>
-            <p className="mt-4 max-w-xl text-muted">
-              ค้นหา ประมูล หรือซื้อทันที ไอเทมหายากในโลก Anime Pixel Legends
-              ติดต่อผู้ขายได้ทั้งในเว็บและช่องทางที่สะดวก พร้อมระบบ Social Credit และดีลที่โปร่งใส
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+              ค้นหา ประมูล หรือซื้อทันทีไอเทมหายาก ติดต่อและกลับมายืนยันดีลในเว็บได้ทุกขั้นตอน
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/market" className="btn btn-primary">ดูตลาดทั้งหมด</Link>
               <Link href="/sell" className="btn btn-ghost">ลงขายไอเทม</Link>
             </div>

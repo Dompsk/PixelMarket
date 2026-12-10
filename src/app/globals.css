@@ -120,6 +120,31 @@ body::after {
   background: linear-gradient(90deg, #9F4F22, #FFB347, #9F4F22);
 }
 
+/* Interactive rule flags: lift + gentle swing from the hanging rod, colored glow.
+   Transform applies to the image only, so neighbours never shift. */
+.rule-flag-img {
+  transform-origin: 50% 0%;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+.rule-flag:hover .rule-flag-img,
+.rule-flag:focus-visible .rule-flag-img {
+  transform: translateY(-6px) scale(1.06) rotate(-1.2deg);
+  filter: drop-shadow(0 10px 14px var(--flag-glow, rgba(255,217,138,0.4)));
+}
+.rule-flag:focus-visible {
+  outline: 2px solid var(--brand-2);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rule-flag-img { transition: none; }
+  .rule-flag:hover .rule-flag-img,
+  .rule-flag:focus-visible .rule-flag-img {
+    transform: none;
+    filter: none;
+  }
+}
+
 .font-display { font-family: var(--font-display); }
 .font-pixel { font-family: var(--font-pixel); }
 
