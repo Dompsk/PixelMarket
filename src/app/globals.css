@@ -128,16 +128,16 @@ body {
 .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 0 #0F0C1D; }
 .btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
 .btn:disabled { opacity:.55; cursor:not-allowed; filter: grayscale(.3); }
-.btn-primary { background: linear-gradient(180deg, var(--brand-2), var(--brand)); color:#fff; box-shadow: 0 4px 0 0 #3B2F7A, 0 0 12px rgba(123,108,255,.35); }
-.btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 5px 0 0 #3B2F7A, 0 0 16px rgba(123,108,255,.45); }
+.btn-primary { background: linear-gradient(180deg, #FFB347, #E8872D); color:#2A1408; border-color: #FFD98A; box-shadow: 0 4px 0 0 #9F4F22, 0 0 12px rgba(255,179,71,.35); }
+.btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 5px 0 0 #9F4F22, 0 0 16px rgba(255,179,71,.45); }
 .btn-auction { background: linear-gradient(180deg, #F7D37A, var(--auction)); color:#1A1630; box-shadow: 0 4px 0 0 #8A6A1F; }
 .btn-buy { background: linear-gradient(180deg, #5FD9A8, var(--buy-now)); color:#fff; box-shadow: 0 4px 0 0 #1F6B4A; }
-.btn-ghost { background: var(--surface); border:2px solid var(--border); color: var(--text); box-shadow: 0 4px 0 0 #0F0C1D; }
-.btn-ghost:hover { border-color: var(--brand); color: var(--brand-2); }
+.btn-ghost { background: #A9572B; color: #FFF4E0; border-color: #9F4F22; box-shadow: 0 4px 0 0 #5A2F14; }
+.btn-ghost:hover { filter: brightness(1.1); color: #FFF4E0; transform: translateY(-1px); }
 
 .chip { display:inline-flex; align-items:center; padding:.4rem .8rem; border-radius:4px; border:2px solid var(--border); background: var(--surface-2); font-size:.85rem; box-shadow: 0 3px 0 0 #0F0C1D; transition: all .12s; min-height:36px; }
 .chip:hover { border-color: var(--brand); color: var(--brand-2); transform: translateY(-1px); }
-.chip.active { background: var(--brand); border-color: var(--brand); color:#fff; box-shadow: 0 3px 0 0 #3B2F7A; }
+.chip.active { background: linear-gradient(180deg, #FFB347, #E8872D); border-color: #FFD98A; color:#2A1408; box-shadow: 0 3px 0 0 #9F4F22; }
 .chip:hover { border-color: var(--brand); color: var(--brand-2); }
 .chip.active { background: var(--brand); border-color: var(--brand); color:#fff; }
 
