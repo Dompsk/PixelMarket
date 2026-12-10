@@ -153,6 +153,7 @@ body::after {
 .chip { display:inline-flex; align-items:center; padding:.4rem .8rem; border-radius:4px; border:2px solid var(--border); background: var(--surface-2); font-size:.85rem; box-shadow: 0 3px 0 0 #0F0C1D; transition: all .12s; min-height:36px; }
 .chip:hover { border-color: var(--brand); color: var(--brand-2); transform: translateY(-1px); }
 .chip.active { background: linear-gradient(180deg, #FFB347, #E8872D); border-color: #FFD98A; color:#2A1408; box-shadow: 0 3px 0 0 #9F4F22; }
+.chip-sm { min-height: 28px; padding: .25rem .6rem; font-size: 11px; box-shadow: 0 2px 0 0 #0F0C1D; }
 
 .rarity-Common { background:#3A3A4A; color:#CFCFD8; }
 .rarity-Rare { background:#1E3A6B; color:#9EC5FF; }
