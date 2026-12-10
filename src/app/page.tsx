@@ -1,7 +1,26 @@
-import { MOCK_LISTINGS, CATEGORIES } from "@/lib/mock";
+import { CATEGORIES } from "@/lib/mock";
 import ListingCard from "@/components/ListingCard";
 
-export default function Home() {
+type Listing = {
+  id: string; title: string; description: string; category: string; type: "FIXED"|"AUCTION";
+  price: number; currency: string; currentPrice?: number; startingPrice?: number; buyNowPrice?: number;
+  minIncrement?: number; endsAt?: string; quantity: number; seller: { id: string; name: string; score: number };
+  image: string; rarity: "Common"|"Rare"|"Epic"|"Legendary"; status: string; bids: number;
+};
+
+async function getListings(): Promise<Listing[]> {
+  try {
+    const res = await fetch("http://localhost:3000/api/listings", { cache: "no-store" });
+    if (!res.ok) throw new Error("fail");
+    const data = await res.json();
+    return data.items ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export default async function Home() {
+  const listings = await getListings();
   return (
     <div className="space-y-6">
       <section className="rounded-2xl border-2 border-[#211A36] bg-card p-6 shadow-[4px_4px_0_0_#5140B3]">
@@ -27,8 +46,8 @@ export default function Home() {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {MOCK_LISTINGS.map((l) => (
-            <ListingCard key={l.id} listing={l} />
+          {listings.map((l) => (
+            <ListingCard key={l.id} listing={l as any} />
           ))}
         </div>
       </section>
