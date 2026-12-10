@@ -137,13 +137,6 @@ export default async function Home({ searchParams }: { searchParams?: Promise<{ 
               <div className="mt-3">
                 <RulesPanel />
               </div>
-              <nav aria-label="หมวดหมู่ไอเทม" className="mt-2 flex gap-1 overflow-x-auto pb-1">
-                {["ทั้งหมด", ...CATEGORIES].map((c) => (
-                  <Link key={c} href={catHref(c)} aria-current={activeCategory === c ? "true" : undefined} className={`chip chip-sm whitespace-nowrap ${activeCategory === c ? "active" : ""}`}>
-                    {c}
-                  </Link>
-                ))}
-              </nav>
             </div>
           </div>
         </div>
