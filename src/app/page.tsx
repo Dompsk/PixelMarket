@@ -15,14 +15,10 @@ function RulesPanel() {
         <p className="text-xs font-bold text-[#FFD98A]">กฎตลาด</p>
         <span className="font-pixel text-[8px] text-muted">RULES</span>
       </div>
-      <div className="relative mx-1 mt-2 h-1.5 rounded-sm bg-[linear-gradient(90deg,#9F4F22,#FFB347,#9F4F22)]">
-        <span className="absolute -left-1 -top-[3px] h-3 w-3 rounded-[2px] bg-[#FFD98A]" />
-        <span className="absolute -right-1 -top-[3px] h-3 w-3 rounded-[2px] bg-[#FFD98A]" />
-      </div>
-      <div className="mt-1 flex justify-between px-1">
+      <div className="mt-2 flex justify-between px-1">
         {flags.map((f) => (
           <div key={f.label} className="flex w-[4.5rem] flex-col items-center">
-            <img src={f.src} alt={f.alt} className="h-[4.5rem] w-12 [image-rendering:pixelated]" />
+            <img src={f.src} alt={f.alt} className="h-24 w-[4.5rem] [image-rendering:pixelated]" />
             <p className="mt-1 w-[4.5rem] text-center text-[10px] leading-tight text-muted">{f.label}</p>
           </div>
         ))}
