@@ -31,6 +31,10 @@ export default async function Home({ searchParams }: { searchParams?: Promise<{ 
       <section className="relative overflow-hidden rounded-3xl hero-brick p-5 sm:p-7 md:p-8">
         <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand/10 blur-3xl" />
         <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-auction/10 blur-3xl" />
+        <img src="/sparkle-star.svg" alt="" aria-hidden="true" className="sparkle pointer-events-none absolute right-3 top-3 h-5 w-5 sm:right-[36%] sm:top-5 sm:h-6 sm:w-6" />
+        <img src="/sparkle-burst.svg" alt="" aria-hidden="true" className="sparkle pointer-events-none absolute left-[52%] top-8 hidden h-5 w-5 sm:block" style={{ animationDelay: "0.7s" }} />
+        <img src="/sparkle-cross.svg" alt="" aria-hidden="true" className="sparkle pointer-events-none absolute left-[47%] top-[54%] hidden h-4 w-4 sm:block" style={{ animationDelay: "1.4s" }} />
+        <img src="/sparkle-diamond.svg" alt="" aria-hidden="true" className="sparkle pointer-events-none absolute bottom-4 right-[30%] hidden h-4 w-4 sm:block" style={{ animationDelay: "2s" }} />
         <div className="relative grid gap-6 md:grid-cols-[1fr_268px] md:items-start">
           <div>
             <div className="flex items-center gap-3">
@@ -89,7 +93,10 @@ export default async function Home({ searchParams }: { searchParams?: Promise<{ 
       {highlights.length > 0 && (
         <section aria-label="ไฮไลต์ตอนนี้">
           <div className="mb-2.5 flex items-center justify-between">
-            <h2 className="font-display text-lg">ไฮไลต์ตอนนี้</h2>
+            <h2 className="flex items-center gap-1.5 font-display text-lg">
+              <img src="/sparkle-star.svg" alt="" aria-hidden="true" className="sparkle h-4 w-4" />
+              ไฮไลต์ตอนนี้
+            </h2>
             <span className="text-xs text-muted">ประมูลใกล้ปิด + น่าสนใจ</span>
           </div>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
@@ -120,7 +127,10 @@ export default async function Home({ searchParams }: { searchParams?: Promise<{ 
       {/* Latest */}
       <section>
         <div className="mb-2.5 flex items-center justify-between">
-          <h2 className="font-display text-lg">รายการล่าสุด</h2>
+          <h2 className="flex items-center gap-1.5 font-display text-lg">
+            <img src="/sparkle-diamond.svg" alt="" aria-hidden="true" className="sparkle h-4 w-4" style={{ animationDelay: "0.9s" }} />
+            รายการล่าสุด
+          </h2>
         </div>
         {listings.length === 0 ? (
           <div className="card p-6 text-center">

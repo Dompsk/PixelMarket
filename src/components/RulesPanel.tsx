@@ -36,7 +36,10 @@ export default function RulesPanel() {
       <div className="gem-pedestal p-3">
         <div className="flex items-baseline justify-between px-1">
           <p className="text-sm font-bold text-[#FFD98A]">กฎตลาด</p>
-          <span className="font-pixel text-[8px] text-muted">RULES</span>
+          <span className="flex items-center gap-1 font-pixel text-[8px] text-muted">
+            <img src="/sparkle-cross.svg" alt="" aria-hidden="true" className="sparkle h-3.5 w-3.5" />
+            RULES
+          </span>
         </div>
         <div className="mt-2 flex justify-between px-1">
           {RULE_TOPICS.map((f) => (

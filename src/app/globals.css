@@ -143,6 +143,17 @@ body::after {
     transform: none;
     filter: none;
   }
+  .sparkle { animation: none; }
+}
+
+/* Pixel sparkles: gentle twinkle (opacity + slight scale/rotate) */
+.sparkle {
+  image-rendering: pixelated;
+  animation: sparkle-twinkle 3.2s ease-in-out infinite alternate;
+}
+@keyframes sparkle-twinkle {
+  from { opacity: 0.45; transform: scale(0.85) rotate(0deg); }
+  to { opacity: 1; transform: scale(1.08) rotate(8deg); }
 }
 
 .font-display { font-family: var(--font-display); }
