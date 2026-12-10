@@ -5,42 +5,9 @@ import type { Listing } from "@/lib/mock";
 
 function RulesPanel() {
   const flags = [
-    {
-      label: "ไม่ถือเงินแทน",
-      from: "#FFC46B",
-      to: "#E8872D",
-      iconColor: "#221105",
-      icon: (
-        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 3l7 2v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V5l7-2z" />
-          <path d="M9.5 12l2 2 3.5-4" />
-        </svg>
-      ),
-    },
-    {
-      label: "ยืนยันใน 30 นาที",
-      from: "#A594FF",
-      to: "#6653C8",
-      iconColor: "#FFF7E6",
-      icon: (
-        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="8" />
-          <path d="M12 8v4l3 2" />
-        </svg>
-      ),
-    },
-    {
-      label: "เจอโกงกดรายงาน",
-      from: "#5FD9A8",
-      to: "#2D9B78",
-      iconColor: "#06231A",
-      icon: (
-        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
-          <path d="M5 21V4" />
-          <path d="M5 4h12l-2.5 4L17 12H5" />
-        </svg>
-      ),
-    },
+    { label: "ไม่ถือเงินแทน", src: "/flag-shield.svg", alt: "ธงโล่: เว็บไม่ถือเงินแทน" },
+    { label: "ยืนยันใน 30 นาที", src: "/flag-clock.svg", alt: "ธงนาฬิกา: ยืนยันภายใน 30 นาที" },
+    { label: "เจอโกงกดรายงาน", src: "/flag-report.svg", alt: "ธงรายงาน: เจอโกงกดรายงาน" },
   ];
   return (
     <div className="gem-pedestal p-3">
@@ -55,12 +22,7 @@ function RulesPanel() {
       <div className="mt-1 flex justify-between px-1">
         {flags.map((f) => (
           <div key={f.label} className="flex w-[4.5rem] flex-col items-center">
-            <div
-              className="flex h-[4.25rem] w-12 items-start justify-center pt-2"
-              style={{ background: `linear-gradient(180deg, ${f.from}, ${f.to})`, color: f.iconColor, clipPath: "polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%)" }}
-            >
-              {f.icon}
-            </div>
+            <img src={f.src} alt={f.alt} className="h-[4.5rem] w-12 [image-rendering:pixelated]" />
             <p className="mt-1 w-[4.5rem] text-center text-[10px] leading-tight text-muted">{f.label}</p>
           </div>
         ))}
