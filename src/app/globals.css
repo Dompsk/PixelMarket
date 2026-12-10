@@ -121,8 +121,8 @@ body {
 /* Hero brick panel (amber/burnt) */
 .hero-brick {
   background-color: #3A2418;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'><rect width='64' height='32' fill='%233A2418'/><g fill='%235A3420'><rect x='1' y='1' width='30' height='14'/><rect x='33' y='1' width='30' height='14'/><rect x='-15' y='17' width='30' height='14'/><rect x='17' y='17' width='30' height='14'/><rect x='49' y='17' width='30' height='14'/></g><g fill='%237A4A2A' opacity='.85'><rect x='2' y='2' width='28' height='12'/><rect x='34' y='2' width='28' height='12'/><rect x='-14' y='18' width='28' height='12'/><rect x='18' y='18' width='28' height='12'/><rect x='50' y='18' width='28' height='12'/></g><g fill='%239A6038' opacity='.35'><rect x='4' y='3' width='24' height='3'/><rect x='36' y='3' width='24' height='3'/><rect x='-12' y='19' width='24' height='3'/><rect x='20' y='19' width='24' height='3'/><rect x='52' y='19' width='24' height='3'/></g><g fill='%231A0F08' opacity='.6'><rect x='0' y='15' width='64' height='2'/><rect x='31' y='0' width='2' height='15'/><rect x='63' y='0' width='2' height='15'/><rect x='15' y='16' width='2' height='16'/><rect x='47' y='16' width='2' height='16'/></g></svg>");
-  background-size: 64px 32px;
+  background-image: url("/hero-brick.svg");
+  background-size: 128px 64px;
   background-repeat: repeat;
   border: 2px solid #FFD98A;
   box-shadow: 0 12px 32px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,217,138,.25);
