@@ -46,6 +46,9 @@ export default function ListingCard({ listing }: { listing: Listing }) {
         <span className={`absolute right-1.5 top-1.5 rounded px-1.5 py-px text-[9px] font-bold ${isAuction ? "bg-auction text-[#1A1630]" : "bg-buy-now text-white"}`}>
           {isAuction ? "ประมูล" : "ขายทันที"}
         </span>
+        {listing.rarity === "Legendary" && (
+          <img src="/sparkle-star.svg" alt="" aria-hidden="true" className="sparkle pointer-events-none absolute bottom-1.5 right-1.5 h-4 w-4" style={{ animationDelay: "0.4s" }} />
+        )}
       </div>
       <div className="flex flex-1 flex-col gap-1 p-2.5">
         <h3 className="line-clamp-1 text-[13px] font-semibold leading-snug">{listing.title}</h3>
