@@ -4,8 +4,9 @@ import ListingCard from "@/components/ListingCard";
 export default function Home() {
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl bg-card p-6 shadow-sm">
-        <h1 className="text-2xl font-bold">ตลาดนักสะสมแห่งแสงดาว</h1>
+      <section className="rounded-2xl border-2 border-[#211A36] bg-card p-6 shadow-[4px_4px_0_0_#5140B3]">
+        <h1 className="font-pixel text-lg text-brand">PIXEL MARKET</h1>
+        <p className="mt-2 text-2xl font-bold">ตลาดนักสะสมแห่งแสงดาว</p>
         <p className="mt-1 text-muted">ค้นหา ซื้อ หรือประมูลไอเทมในเกม Anime Pixel Legends</p>
         <div className="mt-4 flex gap-2 overflow-x-auto">
           {CATEGORIES.map((c) => (
