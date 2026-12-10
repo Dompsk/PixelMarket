@@ -1,0 +1,14 @@
+import { NextResponse } from "next/server";
+import { store } from "@/lib/store";
+import { canTransition } from "@/lib/deal";
+
+export async function POST(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const deal = store.getDeal(id);
+  if (!deal) return NextResponse.json({ error: "not found" }, { status: 404 });
+  if (!canTransition(deal.status, "SELLER_MARKED_COMPLETE")) return NextResponse.json({ error: "invalid transition" }, { status: 400 });
+  deal.status = "SELLER_MARKED_COMPLETE";
+  deal.sellerCompletedAt = new Date().toISOString();
+  deal.updatedAt = new Date().toISOString();
+  return NextResponse.json(deal);
+}
