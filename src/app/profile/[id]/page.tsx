@@ -1,5 +1,4 @@
-export default async function ProfilePage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+export default async function ProfilePage() {
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-border bg-card p-6">
@@ -19,7 +18,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
         </div>
         <div className="rounded-2xl border border-border bg-card p-4">
           <h2 className="font-semibold mb-2">รีวิวที่ผ่านเกณฑ์</h2>
-          <p className="text-sm text-muted">"ส่งของเร็ว ติดต่อง่าย" ★★★★★</p>
+          <p className="text-sm text-muted">&ldquo;ส่งของเร็ว ติดต่อง่าย&rdquo; ★★★★★</p>
         </div>
       </div>
     </div>

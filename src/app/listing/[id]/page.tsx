@@ -1,5 +1,4 @@
 import { MOCK_LISTINGS } from "@/lib/mock";
-import Image from "next/image";
 
 export default async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
