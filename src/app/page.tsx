@@ -21,11 +21,11 @@ export default async function Home() {
   return (
     <div className="space-y-10">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-border bg-surface p-8 md:p-12">
+      <section className="relative overflow-hidden rounded-3xl hero-brick p-8 md:p-12">
         <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand/20 blur-3xl" />
         <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-auction/15 blur-3xl" />
         <div className="relative grid gap-8 md:grid-cols-2 md:items-center">
-          <div>
+          <div className="hero-scrim">
             <span className="chip">Anime Pixel Legends · Marketplace</span>
             <h1 className="font-display mt-4 text-4xl font-bold leading-tight md:text-5xl">
               ตลาดซื้อขายและประมูล<br />
