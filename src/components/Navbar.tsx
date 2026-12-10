@@ -7,7 +7,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
         <Link href="/" className="flex items-center gap-2">
           <Image src="/logo.svg" alt="Pixel Market" width={36} height={36} />
-          <span className="font-semibold text-brand">Pixel Market</span>
+          <span className="font-pixel text-xs text-brand">PIXEL MARKET</span>
         </Link>
         <nav className="hidden gap-4 text-sm md:flex">
           <Link href="/market" className="hover:text-brand">ตลาด</Link>

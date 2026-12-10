@@ -14,7 +14,7 @@ export default function ListingCard({ listing }: { listing: Listing }) {
   return (
     <Link
       href={`/listing/${listing.id}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-xl border-2 border-[#211A36] bg-card shadow-[4px_4px_0_0_#5140B3] transition hover:-translate-y-0.5"
     >
       <div className="relative aspect-square bg-background">
         <img src={listing.image} alt={listing.title} className="h-full w-full object-contain p-4" />

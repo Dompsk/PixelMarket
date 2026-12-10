@@ -35,6 +35,20 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --font-sans: "Noto Sans Thai", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-pixel: "Press Start 2P", monospace;
+}
+
+.font-pixel { font-family: var(--font-pixel); }
+
+.pixel-btn {
+  box-shadow: 0 4px 0 0 #211A36, inset 0 1px 0 0 rgba(255,255,255,.25);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.pixel-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 0 #211A36; }
+
+.pixel-card {
+  border: 2px solid #211A36;
+  box-shadow: 4px 4px 0 0 #5140B3;
 }
 
 body {
