@@ -38,17 +38,17 @@ export default function ListingCard({ listing }: { listing: Listing }) {
 
   return (
     <Link href={`/listing/${listing.id}`} className="card group flex flex-col overflow-hidden">
-      <div className="relative aspect-[4/3] bg-surface-2">
-        <img src={listing.image} alt={listing.title} className="h-full w-full object-contain p-4 transition group-hover:scale-105" />
-        <span className={`absolute left-2 top-2 rounded px-2 py-0.5 text-[10px] font-semibold uppercase ${RARITY_CLASS[listing.rarity]}`}>
+      <div className="relative aspect-[16/9] bg-surface-2">
+        <img src={listing.image} alt={listing.title} loading="lazy" className="h-full w-full object-contain p-2 transition group-hover:scale-105" />
+        <span className={`absolute left-1.5 top-1.5 rounded px-1.5 py-px text-[9px] font-semibold uppercase ${RARITY_CLASS[listing.rarity]}`}>
           {listing.rarity}
         </span>
-        <span className={`absolute right-2 top-2 rounded px-2 py-0.5 text-[10px] font-bold ${isAuction ? "bg-auction text-[#1A1630]" : "bg-buy-now text-white"}`}>
+        <span className={`absolute right-1.5 top-1.5 rounded px-1.5 py-px text-[9px] font-bold ${isAuction ? "bg-auction text-[#1A1630]" : "bg-buy-now text-white"}`}>
           {isAuction ? "ประมูล" : "ขายทันที"}
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-1.5 p-3">
-        <h3 className="line-clamp-1 text-sm font-semibold">{listing.title}</h3>
+      <div className="flex flex-1 flex-col gap-1 p-2.5">
+        <h3 className="line-clamp-1 text-[13px] font-semibold leading-snug">{listing.title}</h3>
         <div className="flex items-center justify-between">
           <span className={`text-sm font-bold ${isAuction ? "text-auction" : "text-buy-now"}`}>
             {price} {listing.currency}
