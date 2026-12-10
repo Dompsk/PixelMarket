@@ -53,13 +53,27 @@
 
 html { color-scheme: dark; }
 
+/* Smoke + vignette layer */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    url("/smoke.svg") 0 0 / 400px 200px repeat,
+    radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.55) 100%);
+  opacity: .7;
+  mix-blend-mode: multiply;
+}
+
 
 /* Red pixel brick seamless pattern (castle wall) */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -2;
+  z-index: -3;
   pointer-events: none;
   background-color: #1A1630;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'><rect width='64' height='32' fill='%231A1630'/><g fill='%232E2850'><rect x='1' y='1' width='30' height='14'/><rect x='33' y='1' width='30' height='14'/><rect x='-15' y='17' width='30' height='14'/><rect x='17' y='17' width='30' height='14'/><rect x='49' y='17' width='30' height='14'/></g><g fill='%234A3F6B' opacity='.9'><rect x='2' y='2' width='28' height='12'/><rect x='34' y='2' width='28' height='12'/><rect x='-14' y='18' width='28' height='12'/><rect x='18' y='18' width='28' height='12'/><rect x='50' y='18' width='28' height='12'/></g><g fill='%236B5F8F' opacity='.35'><rect x='4' y='3' width='24' height='3'/><rect x='36' y='3' width='24' height='3'/><rect x='-12' y='19' width='24' height='3'/><rect x='20' y='19' width='24' height='3'/><rect x='52' y='19' width='24' height='3'/></g><g fill='%230F0C1D' opacity='.6'><rect x='0' y='15' width='64' height='2'/><rect x='31' y='0' width='2' height='15'/><rect x='63' y='0' width='2' height='15'/><rect x='15' y='16' width='2' height='16'/><rect x='47' y='16' width='2' height='16'/></g></svg>");
@@ -94,6 +108,7 @@ body {
 @media (max-width: 640px) {
   body::before { opacity: .4; background-size: 48px 24px; filter: brightness(.55) saturate(.9); }
   body::after { height: 100vh; opacity: .9; }
+  html::before { opacity: .5; }
 }
 
 @media (prefers-reduced-motion: reduce) {
