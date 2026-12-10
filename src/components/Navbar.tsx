@@ -4,7 +4,7 @@ import Image from "next/image";
 export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-2">
         <Link href="/" className="flex items-center gap-2">
           <Image src="/logo.svg" alt="Pixel Market" width={34} height={34} />
           <span className="font-pixel text-[10px] text-brand">PIXEL MARKET</span>

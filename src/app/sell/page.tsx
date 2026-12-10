@@ -33,7 +33,7 @@ export default function SellPage() {
         <div className="rounded-lg border border-dashed border-border p-6 text-center text-muted">
           อัปโหลดรูปหลักฐาน (jpg/png, ≤5MB)
         </div>
-        <button className="w-full rounded-xl bg-brand py-3 font-semibold text-white">ลงประกาศ</button>
+        <button className="btn btn-primary w-full">ลงประกาศ</button>
       </div>
     </div>
   );

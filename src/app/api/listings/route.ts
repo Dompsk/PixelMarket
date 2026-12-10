@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     endsAt: data.endsAt,
     quantity: data.quantity,
     seller: { id: "me", name: "You", score: 100 },
-    image: "/file.svg",
+    image: "/item-common.svg",
     rarity: "Common" as const,
     status: "ACTIVE" as const,
     bids: 0,
