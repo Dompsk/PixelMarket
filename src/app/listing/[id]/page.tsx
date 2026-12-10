@@ -14,7 +14,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ id: 
   const { id } = await params;
   const listing = (await getListing(id)) ?? {
     id, title: "ไม่พบประกาศ", description: "", category: "", type: "FIXED", price: 0, currency: "Star Coins",
-    quantity: 0, seller: { id: "x", name: "-", score: 0 }, image: "/file.svg", rarity: "Common", status: "ACTIVE", bids: 0,
+    quantity: 0, seller: { id: "x", name: "-", score: 0 }, image: "/item-common.svg", rarity: "Common", status: "ACTIVE", bids: 0,
   };
   const isAuction = listing.type === "AUCTION";
   const price = isAuction ? listing.currentPrice ?? listing.startingPrice : listing.price;
