@@ -12,13 +12,18 @@ const deals: any[] = [
   { id: "d2", listingId: "2", buyerId: "me", sellerId: "u2", source: "FIXED", agreedPrice: 85, status: "IN_PROGRESS" as DealStatus, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
 ];
 
+const reports: any[] = [
+  { id: "r1", reporterId: "u2", targetType: "Listing", targetId: "4", reason: "fake listing", status: "OPEN", createdAt: new Date().toISOString() },
+  { id: "r2", reporterId: "u3", targetType: "User", targetId: "u4", reason: "spam", status: "OPEN", createdAt: new Date().toISOString() },
+];
+
 const scoreEvents: any[] = [
   { id: "e1", userId: "me", delta: -1, reasonCode: "LATE_CONFIRMATION", relatedDealId: "d1", dedupeKey: "d1:LATE", createdAt: new Date().toISOString() },
   { id: "e2", userId: "me", delta: 5, reasonCode: "REVIEW_RECEIVED", relatedDealId: "d2", dedupeKey: "d2:REVIEW", createdAt: new Date().toISOString() },
 ];
 
 export const store = {
-  listings, bids, deals, scoreEvents,
+  listings, bids, deals, reports, scoreEvents,
   getListing(id: string) { return listings.find((l) => l.id === id); },
   addListing(l: Listing) { listings.unshift(l); return l; },
   addBid(b: (typeof bids)[number]) { bids.push(b); return b; },
