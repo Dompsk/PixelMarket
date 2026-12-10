@@ -22,8 +22,8 @@ export default function Navbar() {
               className="w-64 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted focus:border-brand focus:outline-none"
             />
           </div>
-          <Link href="/login" className="btn btn-ghost text-sm">เข้าสู่ระบบ</Link>
-          <Link href="/sell" className="btn btn-primary text-sm">ลงประกาศ</Link>
+          <Link href="/login" className="btn btn-ghost whitespace-nowrap text-sm">เข้าสู่ระบบ</Link>
+          <Link href="/sell" className="btn btn-primary whitespace-nowrap text-sm">ลงประกาศ</Link>
         </div>
       </div>
       <div className="flex gap-2 overflow-x-auto px-4 pb-2 md:hidden">

@@ -2,7 +2,7 @@
 
 :root {
   /* Dark premium fantasy (default) */
-  --bg: #0F0C1D;
+  --bg: #170F0C;
   --surface: #1A1630;
   --surface-2: #241E3F;
   --brand: #7B6CFF;
@@ -53,70 +53,65 @@
 
 html { color-scheme: dark; }
 
-/* Smoke + vignette layer */
+/* Smoke + vignette + torch-glow overlay: above the brick scene (z -2), below content.
+   Single mist layer — brick stays visible through it. */
 html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(8,6,18,0) 35%, rgba(8,6,18,0.5) 100%),
+    radial-gradient(900px 450px at 85% -5%, rgba(255,179,71,0.16), transparent 60%),
+    radial-gradient(700px 350px at 10% 15%, rgba(123,108,255,0.10), transparent 60%),
+    url("/smoke.svg") 0 0 / 400px 200px repeat;
+  opacity: 0.8;
+}
+
+
+/* Page brick background is the city scene below (single source); no separate tile layer. */
+/* Pixel city scene (castle + dragon, brick-built) — the one page background */
+body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background:
-    url("/smoke.svg") 0 0 / 400px 200px repeat,
-    radial-gradient(ellipse at center, rgba(8,6,18,0) 30%, rgba(8,6,18,0.45) 100%);
-  opacity: 1;
-  mix-blend-mode: normal;
-}
-
-
-/* Red pixel brick seamless pattern (castle wall) */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  pointer-events: none;
-  background-color: #1A1630;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'><rect width='64' height='32' fill='%231A1630'/><g fill='%232E2850'><rect x='1' y='1' width='30' height='14'/><rect x='33' y='1' width='30' height='14'/><rect x='-15' y='17' width='30' height='14'/><rect x='17' y='17' width='30' height='14'/><rect x='49' y='17' width='30' height='14'/></g><g fill='%234A3F6B' opacity='.9'><rect x='2' y='2' width='28' height='12'/><rect x='34' y='2' width='28' height='12'/><rect x='-14' y='18' width='28' height='12'/><rect x='18' y='18' width='28' height='12'/><rect x='50' y='18' width='28' height='12'/></g><g fill='%236B5F8F' opacity='.35'><rect x='4' y='3' width='24' height='3'/><rect x='36' y='3' width='24' height='3'/><rect x='-12' y='19' width='24' height='3'/><rect x='20' y='19' width='24' height='3'/><rect x='52' y='19' width='24' height='3'/></g><g fill='%230F0C1D' opacity='.6'><rect x='0' y='15' width='64' height='2'/><rect x='31' y='0' width='2' height='15'/><rect x='63' y='0' width='2' height='15'/><rect x='15' y='16' width='2' height='16'/><rect x='47' y='16' width='2' height='16'/></g></svg>");
-  background-size: 64px 32px;
-  background-repeat: repeat;
-  opacity: .45;
-  filter: brightness(.55) saturate(1.0);
-}
-
-/* Pixel city scene (castle + dragon) layer */
-body::after {
-  content: "";
-  position: fixed;
-  left: 0; right: 0; top: 0; bottom: 0;
-  height: 100vh;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 1;
   background: url("/city-scene.svg") center bottom / cover no-repeat;
   image-rendering: pixelated;
 }
 
-
-/* brand glows + torch light + magic mist */
-body {
-  background-image:
-    radial-gradient(900px 450px at 85% -5%, rgba(255,179,71,.18), transparent 60%),
-    radial-gradient(700px 350px at 10% 15%, rgba(123,108,255,.12), transparent 60%),
-    radial-gradient(600px 300px at 50% 100%, rgba(244,195,90,.08), transparent 60%);
-}
-
 @media (max-width: 640px) {
-  body::before { opacity: .4; background-size: 48px 24px; filter: brightness(.55) saturate(.9); }
-  body::after { height: 100vh; opacity: .9; }
-  html::before { opacity: .5; }
+  body::after { opacity: 0.75; }
+  html::before { opacity: 0.55; }
+  .hero-brick { background-size: auto, 192px 96px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after { /* static */ }
+  body::after { /* static */ }
 }
 
-/* Ensure cards/forms stay readable on brick */
-.card, .glass { background: var(--surface); }
+/* Hero panel: weathered amber brick dimmed by a purple-black wash so Thai text
+   stays readable while the brick keeps the texture (wash strongest behind text). */
+.hero-brick {
+  background-color: #17101E;
+  background-image:
+    linear-gradient(90deg, rgba(9,6,16,0.78) 0%, rgba(9,6,16,0.62) 55%, rgba(9,6,16,0.5) 100%),
+    url("/hero-brick.svg");
+  background-size: auto, 256px 128px;
+  background-repeat: no-repeat, repeat;
+  border: 1px solid rgba(255,217,138,0.45);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+}
+
+/* Logo plaque on the right of the hero: dark stone, hugs the emblem */
+.hero-logo-card {
+  background: rgba(13,10,22,0.92);
+  border: 1px solid rgba(255,217,138,0.4);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+}
 
 .font-display { font-family: var(--font-display); }
 .font-pixel { font-family: var(--font-pixel); }
@@ -150,8 +145,6 @@ body {
 .chip { display:inline-flex; align-items:center; padding:.4rem .8rem; border-radius:4px; border:2px solid var(--border); background: var(--surface-2); font-size:.85rem; box-shadow: 0 3px 0 0 #0F0C1D; transition: all .12s; min-height:36px; }
 .chip:hover { border-color: var(--brand); color: var(--brand-2); transform: translateY(-1px); }
 .chip.active { background: linear-gradient(180deg, #FFB347, #E8872D); border-color: #FFD98A; color:#2A1408; box-shadow: 0 3px 0 0 #9F4F22; }
-.chip:hover { border-color: var(--brand); color: var(--brand-2); }
-.chip.active { background: var(--brand); border-color: var(--brand); color:#fff; }
 
 .rarity-Common { background:#3A3A4A; color:#CFCFD8; }
 .rarity-Rare { background:#1E3A6B; color:#9EC5FF; }
