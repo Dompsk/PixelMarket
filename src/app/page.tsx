@@ -21,15 +21,15 @@ export default async function Home() {
   return (
     <div className="space-y-10">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl hero-brick p-8 md:p-12">
-        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand/20 blur-3xl" />
-        <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-auction/15 blur-3xl" />
+      <section className="relative overflow-hidden rounded-3xl hero-brick p-5 sm:p-8 md:p-12">
+        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand/10 blur-3xl" />
+        <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-auction/10 blur-3xl" />
         <div className="relative grid gap-8 md:grid-cols-2 md:items-center">
-          <div className="hero-scrim">
+          <div>
             <span className="chip">Anime Pixel Legends · Marketplace</span>
-            <h1 className="font-display mt-4 text-4xl font-bold leading-tight md:text-5xl">
+            <h1 className="font-display mt-4 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
               ตลาดซื้อขายและประมูล<br />
-              <span className="text-brand">ไอเทมพิกเซล</span> แห่งแสงดาว
+              <span className="text-brand">ไอเทมพิกเซล</span><br />แห่งแสงดาว
             </h1>
             <p className="mt-4 max-w-xl text-muted">
               ค้นหา ประมูล หรือซื้อทันที ไอเทมหายากในโลก Anime Pixel Legends
@@ -46,8 +46,8 @@ export default async function Home() {
             </div>
           </div>
           <div className="hidden md:block">
-            <div className="card p-4">
-              <img src="/logo.svg" alt="Pixel Market" className="mx-auto h-40 w-40" />
+            <div className="hero-logo-card mx-auto w-fit p-6">
+              <img src="/logo.svg" alt="Pixel Market" className="mx-auto h-36 w-36" />
               <p className="mt-3 text-center font-pixel text-[10px] text-muted">STAR GEM EMBLEM</p>
             </div>
           </div>
