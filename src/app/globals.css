@@ -2,7 +2,7 @@
 
 :root {
   /* Dark premium fantasy (default) */
-  --bg: #0F0C1D;
+  --bg: #14101E;
   --surface: #1A1630;
   --surface-2: #241E3F;
   --brand: #7B6CFF;
@@ -75,11 +75,11 @@ body::before {
   inset: 0;
   z-index: -3;
   pointer-events: none;
-  background-color: #1A1630;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'><rect width='64' height='32' fill='%231A1630'/><g fill='%232E2850'><rect x='1' y='1' width='30' height='14'/><rect x='33' y='1' width='30' height='14'/><rect x='-15' y='17' width='30' height='14'/><rect x='17' y='17' width='30' height='14'/><rect x='49' y='17' width='30' height='14'/></g><g fill='%234A3F6B' opacity='.9'><rect x='2' y='2' width='28' height='12'/><rect x='34' y='2' width='28' height='12'/><rect x='-14' y='18' width='28' height='12'/><rect x='18' y='18' width='28' height='12'/><rect x='50' y='18' width='28' height='12'/></g><g fill='%236B5F8F' opacity='.35'><rect x='4' y='3' width='24' height='3'/><rect x='36' y='3' width='24' height='3'/><rect x='-12' y='19' width='24' height='3'/><rect x='20' y='19' width='24' height='3'/><rect x='52' y='19' width='24' height='3'/></g><g fill='%230F0C1D' opacity='.6'><rect x='0' y='15' width='64' height='2'/><rect x='31' y='0' width='2' height='15'/><rect x='63' y='0' width='2' height='15'/><rect x='15' y='16' width='2' height='16'/><rect x='47' y='16' width='2' height='16'/></g></svg>");
+  background-color: #14101E;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'><rect width='64' height='32' fill='%2314101E'/><g fill='%232A2438'><rect x='1' y='1' width='30' height='14'/><rect x='33' y='1' width='30' height='14'/><rect x='-15' y='17' width='30' height='14'/><rect x='17' y='17' width='30' height='14'/><rect x='49' y='17' width='30' height='14'/></g><g fill='%233A3248' opacity='.9'><rect x='2' y='2' width='28' height='12'/><rect x='34' y='2' width='28' height='12'/><rect x='-14' y='18' width='28' height='12'/><rect x='18' y='18' width='28' height='12'/><rect x='50' y='18' width='28' height='12'/></g><g fill='%235A4F6F' opacity='.3'><rect x='4' y='3' width='24' height='3'/><rect x='36' y='3' width='24' height='3'/><rect x='-12' y='19' width='24' height='3'/><rect x='20' y='19' width='24' height='3'/><rect x='52' y='19' width='24' height='3'/></g><g fill='%230A0714' opacity='.6'><rect x='0' y='15' width='64' height='2'/><rect x='31' y='0' width='2' height='15'/><rect x='63' y='0' width='2' height='15'/><rect x='15' y='16' width='2' height='16'/><rect x='47' y='16' width='2' height='16'/></g></svg>");
   background-size: 64px 32px;
   background-repeat: repeat;
-  opacity: .45;
+  opacity: .5;
   filter: brightness(.55) saturate(1.0);
 }
 
@@ -117,6 +117,12 @@ body {
 
 /* Ensure cards/forms stay readable on brick */
 .card, .glass { background: var(--surface); }
+
+/* Brick frame utility for decorative panels */
+.brick-frame {
+  border: 8px solid transparent;
+  border-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='32'><rect width='64' height='32' fill='%2314101E'/><g fill='%232A2438'><rect x='1' y='1' width='30' height='14'/><rect x='33' y='1' width='30' height='14'/><rect x='-15' y='17' width='30' height='14'/><rect x='17' y='17' width='30' height='14'/><rect x='49' y='17' width='30' height='14'/></g></svg>") 8 stretch;
+}
 
 .font-display { font-family: var(--font-display); }
 .font-pixel { font-family: var(--font-pixel); }
