@@ -73,8 +73,8 @@ body::before {
 body::after {
   content: "";
   position: fixed;
-  left: 0; right: 0; bottom: 0;
-  height: 62vh;
+  left: 0; right: 0; top: 0; bottom: 0;
+  height: 100vh;
   z-index: -1;
   pointer-events: none;
   opacity: 1;
@@ -86,15 +86,14 @@ body::after {
 /* brand glows + torch light + magic mist */
 body {
   background-image:
-    radial-gradient(900px 450px at 85% -5%, rgba(255,179,71,.28), transparent 60%),
-    radial-gradient(700px 350px at 10% 15%, rgba(123,108,255,.18), transparent 60%),
-    radial-gradient(600px 300px at 50% 100%, rgba(244,195,90,.10), transparent 60%),
-    radial-gradient(1200px 600px at 50% 50%, rgba(123,108,255,.05), transparent 70%);
+    radial-gradient(900px 450px at 85% -5%, rgba(255,179,71,.18), transparent 60%),
+    radial-gradient(700px 350px at 10% 15%, rgba(123,108,255,.12), transparent 60%),
+    radial-gradient(600px 300px at 50% 100%, rgba(244,195,90,.08), transparent 60%);
 }
 
 @media (max-width: 640px) {
   body::before { opacity: .4; background-size: 48px 24px; filter: brightness(.55) saturate(.9); }
-  body::after { height: 32vh; opacity: .9; }
+  body::after { height: 100vh; opacity: .9; }
 }
 
 @media (prefers-reduced-motion: reduce) {
