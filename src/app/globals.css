@@ -51,25 +51,8 @@
   --font-pixel: "Press Start 2P", monospace;
 }
 
-html { color-scheme: dark; position: relative; }
+html { color-scheme: dark; }
 
-/* Dragon silhouette layer (top-right, above brick, behind content) */
-html::before {
-  content: "";
-  position: fixed;
-  top: 0; right: -5%;
-  width: 55vw; height: 60vh;
-  z-index: -1;
-  pointer-events: none;
-  opacity: .38;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 500' preserveAspectRatio='xMidYMid meet'><g fill='%230F0C1D'><path d='M200 80 L260 40 L320 90 L300 130 L240 120 Z'/><path d='M230 100 L260 70 L290 100 L275 130 L245 130 Z'/><circle cx='260' cy='95' r='6'/><path d='M180 140 Q260 110 340 140 L320 200 Q260 160 200 200 Z'/><path d='M160 200 L120 320 L180 300 L220 220 Z'/><path d='M340 200 L380 320 L320 300 L280 220 Z'/><path d='M200 210 L150 360 L210 340 L240 230 Z'/><path d='M300 210 L350 360 L290 340 L260 230 Z'/><path d='M240 230 L260 420 L220 400 L220 250 Z'/></g><g fill='%23E8872D' opacity='.6'><circle cx='252' cy='92' r='2.5'/><circle cx='268' cy='92' r='2.5'/></g><g stroke='%230F0C1D' stroke-width='3' fill='none'><path d='M230 70 L245 45 L260 70'/><path d='M260 60 L275 35 L290 60'/></g></svg>") no-repeat; }
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  position: relative;
-  min-height: 100vh;
-}
 
 /* Red pixel brick seamless pattern (castle wall) */
 body::before {
@@ -82,21 +65,23 @@ body::before {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'><rect width='64' height='32' fill='%231A1630'/><g fill='%232E2850'><rect x='1' y='1' width='30' height='14'/><rect x='33' y='1' width='30' height='14'/><rect x='-15' y='17' width='30' height='14'/><rect x='17' y='17' width='30' height='14'/><rect x='49' y='17' width='30' height='14'/></g><g fill='%234A3F6B' opacity='.9'><rect x='2' y='2' width='28' height='12'/><rect x='34' y='2' width='28' height='12'/><rect x='-14' y='18' width='28' height='12'/><rect x='18' y='18' width='28' height='12'/><rect x='50' y='18' width='28' height='12'/></g><g fill='%236B5F8F' opacity='.35'><rect x='4' y='3' width='24' height='3'/><rect x='36' y='3' width='24' height='3'/><rect x='-12' y='19' width='24' height='3'/><rect x='20' y='19' width='24' height='3'/><rect x='52' y='19' width='24' height='3'/></g><g fill='%230F0C1D' opacity='.6'><rect x='0' y='15' width='64' height='2'/><rect x='31' y='0' width='2' height='15'/><rect x='63' y='0' width='2' height='15'/><rect x='15' y='16' width='2' height='16'/><rect x='47' y='16' width='2' height='16'/></g></svg>");
   background-size: 64px 32px;
   background-repeat: repeat;
-  opacity: .5;
-  filter: brightness(.6) saturate(1.0);
+  opacity: .45;
+  filter: brightness(.55) saturate(1.0);
 }
 
-/* Castle + dragon silhouette (bottom, low opacity) */
+/* Pixel city scene (castle + dragon) layer */
 body::after {
   content: "";
   position: fixed;
   left: 0; right: 0; bottom: 0;
-  height: 55vh;
+  height: 62vh;
   z-index: -1;
   pointer-events: none;
-  opacity: .45;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 420' preserveAspectRatio='none'><g fill='%230F0C1D'><rect x='60' y='150' width='120' height='270'/><rect x='72' y='120' width='20' height='40'/><rect x='108' y='110' width='20' height='50'/><rect x='144' y='120' width='20' height='40'/><rect x='260' y='180' width='160' height='240'/><rect x='275' y='145' width='24' height='45'/><rect x='315' y='135' width='24' height='55'/><rect x='355' y='145' width='24' height='45'/><rect x='395' y='145' width='24' height='45'/><rect x='560' y='120' width='220' height='300'/><rect x='578' y='85' width='28' height='45'/><rect x='626' y='70' width='28' height='60'/><rect x='674' y='70' width='28' height='60'/><rect x='722' y='85' width='28' height='45'/><rect x='860' y='170' width='150' height='250'/><rect x='875' y='140' width='22' height='40'/><rect x='915' y='130' width='22' height='50'/><rect x='955' y='140' width='22' height='40'/><rect x='1140' y='160' width='130' height='260'/><rect x='1155' y='130' width='20' height='40'/><rect x='1190' y='120' width='20' height='50'/><rect x='1225' y='130' width='20' height='40'/></g><g fill='%230F0C1D' opacity='.7'><path d='M980 60 Q1120 20 1260 60 L1240 110 Q1120 70 1000 110 Z'/><path d='M1080 90 L1120 50 L1160 90 L1140 120 L1100 120 Z'/><path d='M1260 80 L1300 45 L1340 80 L1320 115 L1280 115 Z'/><path d='M900 120 Q1000 90 1080 120 L1060 150 Q1000 125 920 150 Z'/></g><g fill='%23E8872D' opacity='.35'><circle cx='1120' cy='95' r='3'/><circle cx='1300' cy='70' r='2.5'/></g><rect x='0' y='380' width='1440' height='40' fill='%237B6CFF' opacity='.12'/></svg>") center bottom / cover no-repeat;
+  opacity: 1;
+  background: url("/city-scene.svg") center bottom / cover no-repeat;
+  image-rendering: pixelated;
 }
+
 
 /* brand glows + torch light + magic mist */
 body {
@@ -108,9 +93,8 @@ body {
 }
 
 @media (max-width: 640px) {
-  body::before { opacity: .5; background-size: 48px 24px; filter: brightness(.6) saturate(.9); }
-  body::after { height: 22vh; opacity: .3; }
-  html::before { width: 70vw; height: 45vh; opacity: .28; right: -10%; top: 0; }
+  body::before { opacity: .4; background-size: 48px 24px; filter: brightness(.55) saturate(.9); }
+  body::after { height: 32vh; opacity: .9; }
 }
 
 @media (prefers-reduced-motion: reduce) {
