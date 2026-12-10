@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Pixel Market — Star Gem Emblem</title>
+<desc id="desc">ตราอัญมณีหกเหลี่ยมสีม่วงและทอง ประดับดาวสี่แฉกตรงกลาง บนพื้นหลังโปร่งใส</desc>
+<defs>
+ <linearGradient id="gold" x1=".12" y1=".05" x2=".9" y2=".95"><stop stop-color="#FFF0B4"/><stop offset=".38" stop-color="#F1CB67"/><stop offset=".72" stop-color="#DDA83E"/><stop offset="1" stop-color="#FFE29A"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B9A5FF"/><stop offset=".48" stop-color="#8066E8"/><stop offset="1" stop-color="#5140B3"/></linearGradient>
+ <linearGradient id="facetA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D0C2FF"/><stop offset="1" stop-color="#8067E9"/></linearGradient>
+ <linearGradient id="facetB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9F89FF"/><stop offset="1" stop-color="#624FC8"/></linearGradient>
+ <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#100C25" flood-opacity=".38"/></filter>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<!-- subtle floating sparkles -->
+<g fill="none" stroke="#F4D77E" stroke-linecap="round" opacity=".98">
+ <path d="M256 27v28M256 27v28" stroke-width="7"/>
+ <path d="M49 256H20M492 256h-29" stroke-width="7"/>
+ <path d="M76 133l14 8M436 133l-14 8M76 379l14-8M436 379l-14-8" stroke-width="4" opacity=".65"/>
+</g>
+<g filter="url(#shadow)">
+ <!-- outer gilt bezel -->
+ <path d="M256 64 421 159v194l-165 95L91 353V159z" fill="#211A36" stroke="url(#gold)" stroke-width="14" stroke-linejoin="round"/>
+ <!-- polished inner bevel -->
+ <path d="M256 84 404 169v174l-148 85-148-85V169z" fill="#292044" stroke="#F8D77C" stroke-width="3" stroke-linejoin="round"/>
+ <!-- dark violet enamel field -->
+ <path d="M256 105 386 180v152l-130 75-130-75V180z" fill="#211A3B" stroke="#8B72E9" stroke-width="7" stroke-linejoin="round"/>
+ <!-- inner gem hex -->
+ <path d="M256 145 350 199v114l-94 54-94-54V199z" fill="url(#gold)" stroke="#F7D982" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M256 154 342 204v104l-86 50-86-50V204z" fill="url(#purple)" stroke="#FFF0B5" stroke-width="3" stroke-linejoin="round"/>
+ <!-- faceted jewel cuts -->
+ <path d="M256 154v204l-86-50V204z" fill="url(#facetA)" opacity=".66"/>
+ <path d="m256 154 86 50-86 52z" fill="#D9CEFF" opacity=".58"/>
+ <path d="m342 204-86 52v102l86-50z" fill="url(#facetB)" opacity=".74"/>
+ <path d="m170 204 86 52-86 52z" fill="#A993FF" opacity=".48"/>
+ <path d="m170 308 86-52v102z" fill="#705BD4" opacity=".62"/>
+ <path d="M256 154v204M170 204l172 104M342 204 170 308" fill="none" stroke="#E7DEFF" stroke-width="2.5" opacity=".75"/>
+ <!-- four-point star -->
+ <path d="M256 192 274 237 319 256 274 275 256 320 238 275 193 256 238 237z" fill="#FFFDF5" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+ <circle cx="256" cy="256" r="5" fill="#FFFFFF"/>
+ <!-- signature accent dots -->
+ <circle cx="375" cy="158" r="17" fill="#72D8D0" stroke="#2A2441" stroke-width="6"/>
+ <circle cx="137" cy="350" r="12" fill="#F2C34F" stroke="#2A2441" stroke-width="5"/>
+ <!-- glints -->
+ <path d="M117 175l10 5M395 337l10-5" stroke="#FFF1BD" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+</g>
+</svg>
