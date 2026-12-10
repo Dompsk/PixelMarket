@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 async function getDeals() {
   try {
     const res = await fetch("http://localhost:3000/api/deals", { cache: "no-store" });

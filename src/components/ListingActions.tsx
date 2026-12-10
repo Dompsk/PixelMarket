@@ -2,7 +2,15 @@
 import { useState } from "react";
 import { api } from "@/lib/api";
 
-export default function ListingActions({ listingId, type, currentPrice, minIncrement, buyNowPrice, currency }: any) {
+interface Props {
+  listingId: string;
+  type: string;
+  currentPrice?: number;
+  minIncrement?: number;
+  buyNowPrice?: number;
+  currency?: string;
+}
+export default function ListingActions({ listingId, type, currentPrice, minIncrement, buyNowPrice, currency }: Props) {
   const [bid, setBid] = useState((currentPrice ?? 0) + (minIncrement ?? 1));
   const [msg, setMsg] = useState("");
   const [loading, setLoading] = useState(false);
@@ -11,8 +19,8 @@ export default function ListingActions({ listingId, type, currentPrice, minIncre
     setLoading(true); setMsg("");
     try {
       const r = await api(`/api/listings/${listingId}/bids`, { method: "POST", body: JSON.stringify({ amount: bid, requestId: crypto.randomUUID() }) });
-      setMsg(`เสนอราคาสำเร็จ: ${r.currentPrice}`);
-    } catch (e: any) { setMsg(e.message); }
+      setMsg(`เสนอราคาสำเร็จ: ${(r as { currentPrice?: number }).currentPrice}`);
+    } catch (e: unknown) { setMsg(e instanceof Error ? e.message : String(e)); }
     setLoading(false);
   }
 
