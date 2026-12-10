@@ -1,22 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" preserveAspectRatio="none" shape-rendering="crispEdges">
-  <g fill="#0A0714" opacity="0.55">
-    <rect x="0" y="0" width="160" height="90"/>
-    <rect x="20" y="10" width="120" height="70"/>
-    <rect x="240" y="0" width="160" height="100"/>
-    <rect x="260" y="15" width="120" height="75"/>
-    <rect x="0" y="110" width="180" height="90"/>
+  <!-- corner vignette blocks -->
+  <g fill="rgba(8,6,18,0.5)">
+    <rect x="0" y="0" width="180" height="100"/>
+    <rect x="220" y="0" width="180" height="100"/>
+    <rect x="0" y="100" width="180" height="100"/>
     <rect x="220" y="100" width="180" height="100"/>
   </g>
-  <g fill="#171126" opacity="0.5">
-    <rect x="40" y="40" width="90" height="40"/>
-    <rect x="260" y="40" width="90" height="40"/>
-    <rect x="60" y="130" width="100" height="45"/>
-    <rect x="240" y="125" width="100" height="45"/>
+  <!-- mid pixel blocks -->
+  <g fill="rgba(8,6,18,0.4)">
+    <rect x="40" y="30" width="120" height="50"/>
+    <rect x="240" y="30" width="120" height="50"/>
+    <rect x="60" y="120" width="120" height="50"/>
+    <rect x="220" y="120" width="120" height="50"/>
   </g>
-  <g fill="#080612" opacity="0.45">
-    <rect x="0" y="0" width="400" height="30"/>
-    <rect x="0" y="170" width="400" height="30"/>
-    <rect x="0" y="0" width="30" height="200"/>
-    <rect x="370" y="0" width="30" height="200"/>
+  <!-- edge strips -->
+  <g fill="rgba(8,6,18,0.45)">
+    <rect x="0" y="0" width="400" height="24"/>
+    <rect x="0" y="176" width="400" height="24"/>
+    <rect x="0" y="0" width="32" height="200"/>
+    <rect x="368" y="0" width="32" height="200"/>
   </g>
 </svg>
