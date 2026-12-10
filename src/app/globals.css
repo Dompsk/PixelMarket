@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  /* Theme: ตลาดนักสะสมแห่งแสงดาว */
+  --bg-light: #F5F2FA;
+  --bg-dark: #171526;
+  --brand: #6653C8;
+  --auction: #E9AD3A;
+  --buy-now: #2D9B78;
+  --alert: #E56868;
+  --card: #FFFFFF;
+  --muted: #6B6480;
+  --border: #E3DFF0;
+
+  --background: var(--bg-light);
+  --foreground: #1F1A2E;
+}
+
+.dark {
+  --background: var(--bg-dark);
+  --foreground: #F0ECFA;
+  --card: #221F36;
+  --border: #3A3556;
+  --muted: #A8A1C0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-auction: var(--auction);
+  --color-buy-now: var(--buy-now);
+  --color-alert: var(--alert);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-sans: "Noto Sans Thai", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* pixel frame utility */
+.pixel-frame {
+  box-shadow:
+    0 0 0 2px #211A36,
+    2px 2px 0 0 #5140B3,
+    -2px -2px 0 0 #B9A5FF;
+  image-rendering: pixelated;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+.btn-auction {
+  background: var(--auction);
+  color: #1F1A2E;
+}
+.btn-buy {
+  background: var(--buy-now);
+  color: #fff;
+}
+"
