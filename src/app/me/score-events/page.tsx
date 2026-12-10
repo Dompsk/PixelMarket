@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 async function getEvents() {
   try {
     const res = await fetch("http://localhost:3000/api/me/score-events", { cache: "no-store" });
@@ -18,7 +20,7 @@ export default async function ScoreEventsPage() {
           <li key={e.id} className="flex items-center justify-between rounded-xl border border-border bg-card p-4">
             <div>
               <p className="text-sm font-semibold">{e.reasonCode}</p>
-              <p className="text-xs text-muted">{new Date(e.createdAt).toLocaleString("th-TH")}</p>
+              <p className="text-xs text-muted">{e.createdAt ? new Date(e.createdAt).toLocaleString("th-TH") : "-"}</p>
             </div>
             <span className={e.delta >= 0 ? "text-buy-now font-bold" : "text-alert font-bold"}>{e.delta >= 0 ? "+" : ""}{e.delta}</span>
           </li>

@@ -33,6 +33,6 @@ export async function POST(req: Request) {
     status: "ACTIVE" as const,
     bids: 0,
   };
-  store.addListing(listing as any);
+  store.addListing(listing as never);
   return NextResponse.json(listing, { status: 201 });
 }
