@@ -62,7 +62,7 @@ html::before {
   pointer-events: none;
   background:
     url("/smoke.svg") 0 0 / 400px 200px repeat,
-    radial-gradient(ellipse at center, rgba(8,6,18,0) 30%, rgba(8,6,18,0.45) 100%);
+    radial-gradient(ellipse at center, rgba(8,6,18,0) 25%, rgba(8,6,18,0.55) 100%);
   opacity: 1;
   mix-blend-mode: normal;
 }
