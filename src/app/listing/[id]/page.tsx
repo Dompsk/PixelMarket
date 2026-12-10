@@ -1,9 +1,23 @@
-import { MOCK_LISTINGS } from "@/lib/mock";
+import ListingActions from "@/components/ListingActions";
+
+async function getListing(id: string) {
+  try {
+    const res = await fetch(`http://localhost:3000/api/listings/${id}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("not found");
+    return res.json();
+  } catch {
+    return null;
+  }
+}
 
 export default async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const listing = MOCK_LISTINGS.find((l) => l.id === id) ?? MOCK_LISTINGS[0];
+  const listing = (await getListing(id)) ?? {
+    id, title: "ไม่พบประกาศ", description: "", category: "", type: "FIXED", price: 0, currency: "Star Coins",
+    quantity: 0, seller: { id: "x", name: "-", score: 0 }, image: "/file.svg", rarity: "Common", status: "ACTIVE", bids: 0,
+  };
   const isAuction = listing.type === "AUCTION";
+  const price = isAuction ? listing.currentPrice ?? listing.startingPrice : listing.price;
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <div className="rounded-2xl border border-border bg-card p-4">
@@ -21,7 +35,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ id: 
           {isAuction ? (
             <>
               <p className="text-sm text-muted">ราคาปัจจุบัน</p>
-              <p className="text-3xl font-bold text-auction">{listing.currentPrice} {listing.currency}</p>
+              <p className="text-3xl font-bold text-auction">{price} {listing.currency}</p>
               <p className="text-sm text-muted">ขั้นต่ำครั้งถัดไป: {(listing.currentPrice ?? 0) + (listing.minIncrement ?? 1)}</p>
               {listing.buyNowPrice && <p className="text-sm">ซื้อทันที: {listing.buyNowPrice}</p>}
               <p className="text-sm text-muted">ปิด: {listing.endsAt ? new Date(listing.endsAt).toLocaleString("th-TH") : "-"}</p>
@@ -30,25 +44,15 @@ export default async function ListingDetail({ params }: { params: Promise<{ id: 
           ) : (
             <>
               <p className="text-sm text-muted">ราคา</p>
-              <p className="text-3xl font-bold text-buy-now">{listing.price} {listing.currency}</p>
+              <p className="text-3xl font-bold text-buy-now">{price} {listing.currency}</p>
               <p className="text-sm text-muted">คงเหลือ: {listing.quantity}</p>
             </>
           )}
         </div>
-        <div className="flex gap-2">
-          {isAuction ? (
-            <button className="flex-1 rounded-xl bg-auction py-3 font-semibold text-foreground">เสนอราคา</button>
-          ) : (
-            <button className="flex-1 rounded-xl bg-buy-now py-3 font-semibold text-white">ซื้อทันที</button>
-          )}
-          {listing.buyNowPrice && isAuction && (
-            <button className="flex-1 rounded-xl bg-buy-now py-3 font-semibold text-white">ซื้อทันที {listing.buyNowPrice}</button>
-          )}
-          <button className="rounded-xl border border-border px-4 py-3">ทักแชต</button>
-        </div>
+        <ListingActions listingId={listing.id} type={listing.type} currentPrice={listing.currentPrice ?? listing.startingPrice} minIncrement={listing.minIncrement} buyNowPrice={listing.buyNowPrice} currency={listing.currency} />
         <div className="rounded-xl border border-border bg-card p-4">
           <p className="font-semibold">ผู้ขาย</p>
-          <p className="text-sm">{listing.seller.name} · Social Credit {listing.seller.score}</p>
+          <p className="text-sm">{listing.seller?.name} · Social Credit {listing.seller?.score}</p>
         </div>
       </div>
     </div>
