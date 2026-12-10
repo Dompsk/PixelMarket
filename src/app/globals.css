@@ -60,40 +60,29 @@ body {
   min-height: 100vh;
 }
 
-/* Brick tile pattern (pixel castle wall) */
+/* Red pixel brick seamless pattern (castle wall) */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background-color: var(--bg);
-  background-image:
-    /* brick grid */
-    linear-gradient(0deg, rgba(0,0,0,.35) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,0,0,.35) 1px, transparent 1px),
-    /* subtle mortar variation */
-    radial-gradient(circle at 20% 30%, rgba(123,108,255,.06), transparent 40%),
-    radial-gradient(circle at 80% 70%, rgba(244,195,90,.05), transparent 40%);
-  background-size: 24px 12px, 24px 12px, 100% 100%, 100% 100%;
-  opacity: .55;
+  background-color: #2A1A14;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'><rect width='64' height='32' fill='%232A1A14'/><g fill='%239B3B2A'><rect x='1' y='1' width='30' height='14'/><rect x='33' y='1' width='30' height='14'/><rect x='-15' y='17' width='30' height='14'/><rect x='17' y='17' width='30' height='14'/><rect x='49' y='17' width='30' height='14'/></g><g fill='%23B85A3A' opacity='.35'><rect x='3' y='3' width='26' height='3'/><rect x='35' y='3' width='26' height='3'/><rect x='-13' y='19' width='26' height='3'/><rect x='19' y='19' width='26' height='3'/><rect x='51' y='19' width='26' height='3'/></g><g fill='%231A0F0A' opacity='.5'><rect x='0' y='15' width='64' height='2'/><rect x='31' y='0' width='2' height='15'/><rect x='63' y='0' width='2' height='15'/><rect x='15' y='16' width='2' height='16'/><rect x='47' y='16' width='2' height='16'/></g></svg>");
+  background-size: 64px 32px;
+  background-repeat: repeat;
+  opacity: .85;
+  /* darken to keep text readable */
+  filter: brightness(.7) saturate(.9);
 }
 
-/* Castle silhouette (bottom, low opacity) */
+/* keep subtle brand glows on top of brick */
 body::after {
-  content: "";
-  position: fixed;
-  left: 0; right: 0; bottom: 0;
-  height: 28vh;
-  z-index: -1;
-  pointer-events: none;
-  opacity: .18;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'><g fill='%237B6CFF'><rect x='80' y='120' width='120' height='200'/><rect x='90' y='100' width='20' height='40'/><rect x='130' y='90' width='20' height='50'/><rect x='170' y='100' width='20' height='40'/><rect x='300' y='150' width='160' height='170'/><rect x='310' y='120' width='24' height='40'/><rect x='350' y='110' width='24' height='50'/><rect x='390' y='120' width='24' height='40'/><rect x='430' y='120' width='24' height='40'/><rect x='620' y='80' width='200' height='240'/><rect x='635' y='50' width='28' height='40'/><rect x='680' y='40' width='28' height='50'/><rect x='725' y='40' width='28' height='50'/><rect x='770' y='50' width='28' height='40'/><rect x='900' y='140' width='150' height='180'/><rect x='910' y='115' width='22' height='35'/><rect x='950' y='105' width='22' height='45'/><rect x='990' y='115' width='22' height='35'/><rect x='1180' y='130' width='130' height='190'/><rect x='1190' y='105' width='20' height='35'/><rect x='1225' y='95' width='20' height='45'/><rect x='1260' y='105' width='20' height='35'/></g><rect x='0' y='300' width='1440' height='20' fill='%23F4C35A' opacity='.4'/></svg>") center bottom / cover no-repeat;
+  /* castle silhouette disabled for brick theme; keep empty */
 }
 
 @media (max-width: 640px) {
-  body::before { opacity: .35; background-size: 20px 10px, 20px 10px, 100% 100%, 100% 100%; }
-  body::after { height: 20vh; opacity: .12; }
+  body::before { opacity: .65; background-size: 48px 24px; filter: brightness(.6) saturate(.9); }
 }
 
 @media (prefers-reduced-motion: reduce) {
